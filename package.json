@@ -1,0 +1,53 @@
+{
+  "name": "poc-next-sdc",
+  "version": "0.1.0",
+  "description": "One source of components: Drupal Single Directory Components (SDC) + the same components for React / Next.js. component.yml is the contract.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ivanberdinsky/poc-next-sdc.git"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./css/poc.css",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "css"
+  ],
+  "scripts": {
+    "codegen": "tsx scripts/codegen.ts",
+    "codegen:check": "tsx scripts/codegen.ts --check",
+    "build:css": "tailwindcss -i src/styles.css -o css/poc.css --minify",
+    "build:js": "tsup",
+    "build": "npm run codegen && npm run build:css && npm run build:js",
+    "typecheck": "tsc --noEmit",
+    "ci": "npm run codegen:check && npm run typecheck && npm run build"
+  },
+  "peerDependencies": {
+    "react": "^19"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@types/node": "^24",
+    "@types/react": "^19.3.4",
+    "react": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "yaml": "^2.9.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

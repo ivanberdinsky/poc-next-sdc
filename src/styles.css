@@ -1,0 +1,40 @@
+/*
+ * Tailwind build for the components (Drupal + React share this one file).
+ *
+ * - prefix(poc): utilities are written as `poc:flex`, `poc:hover:bg-…`;
+ *   theme variables are emitted as `--poc-*`, so nothing collides with the
+ *   host project's own Tailwind or Drupal core classes.
+ * - No preflight: components must not reset the host page.
+ * - Only utilities actually used in components/ end up in css/poc.css.
+ */
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme) prefix(poc);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(poc);
+
+@source "../components";
+
+/*
+ * Design tokens. Written without the prefix here, emitted as --poc-color-*.
+ * Projects re-theme components by overriding them, e.g.:
+ *
+ *   :root { --poc-color-success-subtle: #e6f4ea; --poc-color-success-strong: #0b5c2a; }
+ */
+@theme {
+  --color-*: initial;
+
+  --color-neutral-subtle: oklch(0.967 0.001 286.375);
+  --color-neutral-strong: oklch(0.37 0.013 285.805);
+
+  --color-info-subtle: oklch(0.932 0.032 255.585);
+  --color-info-strong: oklch(0.424 0.199 265.638);
+
+  --color-success-subtle: oklch(0.962 0.044 156.743);
+  --color-success-strong: oklch(0.448 0.119 151.328);
+
+  --color-warning-subtle: oklch(0.962 0.059 95.617);
+  --color-warning-strong: oklch(0.473 0.137 46.201);
+
+  --color-danger-subtle: oklch(0.936 0.032 17.717);
+  --color-danger-strong: oklch(0.444 0.177 26.899);
+}

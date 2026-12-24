@@ -1,0 +1,8 @@
+node_modules/
+*.tgz
+
+# Build output. Not committed on main — CI commits it to the `dist` branch
+# (see .github/workflows/build.yml), where Composer and npm install from.
+/dist/
+/css/
+.env

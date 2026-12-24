@@ -1,0 +1,5 @@
+name: POC Next SDC
+type: module
+description: 'Single Directory Components shared with a React / Next.js package (component.yml is the contract).'
+package: POC
+core_version_requirement: ^11.2

@@ -1,0 +1,31 @@
+{#
+/**
+ * @file
+ * Badge — Drupal implementation.
+ *
+ * Contract: badge.component.yml. React twin: badge.tsx.
+ * Markup and classes must stay identical in both (keep them in sync by hand).
+ */
+#}
+{% set base_classes = 'poc:inline-flex poc:items-center poc:gap-1.5 poc:rounded-full poc:font-medium poc:leading-none poc:whitespace-nowrap' %}
+{% set variant_classes = {
+  neutral: 'poc:bg-neutral-subtle poc:text-neutral-strong',
+  info: 'poc:bg-info-subtle poc:text-info-strong',
+  success: 'poc:bg-success-subtle poc:text-success-strong',
+  warning: 'poc:bg-warning-subtle poc:text-warning-strong',
+  danger: 'poc:bg-danger-subtle poc:text-danger-strong',
+} %}
+{% set size_classes = {
+  sm: 'poc:px-2 poc:py-0.5 poc:text-xs',
+  md: 'poc:px-2.5 poc:py-1 poc:text-sm',
+} %}
+
+{% set variant = variant|default('neutral') %}
+{% set size = size|default('md') %}
+
+<span{{ attributes.addClass(base_classes, variant_classes[variant], size_classes[size]) }}>
+  {%- if dot -%}
+    <span class="poc:size-1.5 poc:rounded-full poc:bg-current" aria-hidden="true"></span>
+  {%- endif -%}
+  {%- block label -%}{{ label }}{%- endblock -%}
+</span>

@@ -1,0 +1,7 @@
+# Tailwind build of all component utilities (prefix "poc:").
+# Built by `npm run build:css`; shipped prebuilt on the `dist` branch / tags.
+# Every component depends on it via libraryOverrides in its *.component.yml.
+styles:
+  css:
+    component:
+      css/poc.css: {}

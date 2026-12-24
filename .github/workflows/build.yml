@@ -1,0 +1,72 @@
+# main  → sources only.
+# dist  → sources + build artifacts (css/, dist/). Written only by this workflow.
+#         Composer and npm install from this branch / its tags.
+#
+# On every push to main: check → test → build → commit to `dist`.
+# If package.json "version" has no tag yet, tag that dist commit as vX.Y.Z.
+# => To release: bump "version" in package.json and merge to main.
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # need dist branch + tags
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      # codegen up to date, typecheck, build
+      - run: npm run ci
+
+      - name: Commit build to dist branch
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          VERSION="v$(node -p "require('./package.json').version")"
+
+          # Tree = main sources + ignored build output.
+          git add -f css dist
+          TREE=$(git write-tree)
+
+          PARENTS="-p HEAD"
+          if git rev-parse -q --verify origin/dist >/dev/null; then
+            if [ "$(git rev-parse origin/dist^{tree})" = "$TREE" ]; then
+              echo "dist is already up to date"; DIST=$(git rev-parse origin/dist)
+            fi
+            PARENTS="-p origin/dist $PARENTS"
+          fi
+
+          if [ -z "${DIST:-}" ]; then
+            DIST=$(git commit-tree "$TREE" $PARENTS -m "Build ${GITHUB_SHA::7} ($VERSION)")
+            git push origin "$DIST:refs/heads/dist"
+          fi
+
+          if git rev-parse -q --verify "refs/tags/$VERSION" >/dev/null; then
+            echo "Tag $VERSION already exists — bump package.json version to release."
+          else
+            git tag "$VERSION" "$DIST"
+            git push origin "$VERSION"
+            echo "Released $VERSION"
+          fi

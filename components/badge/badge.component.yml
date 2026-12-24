@@ -1,0 +1,50 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+# This file is the contract for BOTH implementations:
+#   - badge.twig  (Drupal SDC)
+#   - badge.tsx   (React / Next.js) — its props types are generated from here
+#     into badge.types.ts by `npm run codegen`.
+name: Badge
+description: Small inline label for statuses, tags and counters.
+status: experimental
+group: Display
+
+variants:
+  neutral:
+    title: Neutral
+    description: Default, no semantic meaning.
+  info:
+    title: Info
+  success:
+    title: Success
+  warning:
+    title: Warning
+  danger:
+    title: Danger
+
+props:
+  type: object
+  properties:
+    size:
+      type: string
+      title: Size
+      enum: [sm, md]
+      meta:enum:
+        sm: Small
+        md: Medium
+      default: md
+    dot:
+      type: boolean
+      title: Status dot
+      description: Show a small dot before the label.
+      default: false
+
+slots:
+  label:
+    title: Label
+    description: Badge text.
+    examples:
+      - New
+
+libraryOverrides:
+  dependencies:
+    - poc_next_sdc/styles
